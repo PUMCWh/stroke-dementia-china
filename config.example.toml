@@ -1,0 +1,8 @@
+[data]
+charls = "../data/charls"
+lasi = "../data/lasi"
+charls_wave6 = "../data/charls_wave6"
+clhls = "../data/clhls"
+
+[execution]
+workers = 8

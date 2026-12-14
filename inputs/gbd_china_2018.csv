@@ -1,0 +1,19 @@
+id,parameter,age_group,value,unit,derivation
+GBD_POPULATION_60_69,population,60-69,147378001.36649963,persons,Sum of dementia Number / Rate *100000 in constituent five-year groups; 60-64 years;65-69 years; China/Both/2018/Prevalence/All Population
+GBD_DEMENTIA_NUMBER_60_69,dementia_number,60-69,2495454.661904274,persons,Sum of dementia Number in constituent five-year groups; 60-64 years;65-69 years; China/Both/2018/Prevalence/All Population
+GBD_DEMENTIA_PREVALENCE_60_69,dementia_prevalence,60-69,0.016932341589424714,proportion,Dementia Number sum / dementia-derived population sum; 60-64 years;65-69 years; China/Both/2018/Prevalence/All Population
+GBD_STROKE_NUMBER_60_69,stroke_number,60-69,6214471.232791241,persons,Sum of stroke Number in constituent five-year groups; 60-64 years;65-69 years; China/Both/2018/Prevalence/All Population
+GBD_STROKE_PREVALENCE_60_69,stroke_prevalence,60-69,0.04216688498398817,proportion,Stroke Number sum / same verified population sum; 60-64 years;65-69 years; China/Both/2018/Prevalence/All Population
+GBD_POPULATION_70_79,population,70-79,72349047.58105916,persons,Sum of dementia Number / Rate *100000 in constituent five-year groups; 70-74 years;75-79 years; China/Both/2018/Prevalence/All Population
+GBD_DEMENTIA_NUMBER_70_79,dementia_number,70-79,4419480.806810804,persons,Sum of dementia Number in constituent five-year groups; 70-74 years;75-79 years; China/Both/2018/Prevalence/All Population
+GBD_DEMENTIA_PREVALENCE_70_79,dementia_prevalence,70-79,0.061085542305989046,proportion,Dementia Number sum / dementia-derived population sum; 70-74 years;75-79 years; China/Both/2018/Prevalence/All Population
+GBD_STROKE_NUMBER_70_79,stroke_number,70-79,5389065.5564528145,persons,Sum of stroke Number in constituent five-year groups; 70-74 years;75-79 years; China/Both/2018/Prevalence/All Population
+GBD_STROKE_PREVALENCE_70_79,stroke_prevalence,70-79,0.0744870283249404,proportion,Stroke Number sum / same verified population sum; 70-74 years;75-79 years; China/Both/2018/Prevalence/All Population
+GBD_POPULATION_80plus,population,80+,33079186.284832463,persons,Sum of dementia Number / Rate *100000 in constituent five-year groups; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2018/Prevalence/All Population
+GBD_DEMENTIA_NUMBER_80plus,dementia_number,80+,6880847.635177369,persons,Sum of dementia Number in constituent five-year groups; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2018/Prevalence/All Population
+GBD_DEMENTIA_PREVALENCE_80plus,dementia_prevalence,80+,0.20801139350674988,proportion,Dementia Number sum / dementia-derived population sum; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2018/Prevalence/All Population
+GBD_STROKE_NUMBER_80plus,stroke_number,80+,3224663.948636903,persons,Sum of stroke Number in constituent five-year groups; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2018/Prevalence/All Population
+GBD_STROKE_PREVALENCE_80plus,stroke_prevalence,80+,0.09748317025910286,proportion,Stroke Number sum / same verified population sum; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2018/Prevalence/All Population
+GBD_DEMENTIA_NUMBER_60plus,dementia_number,all,13795783.103892447,persons,Sum of the three derived age groups
+GBD_STROKE_NUMBER_60plus,stroke_number,all,14828200.737880958,persons,Sum of the three derived age groups
+GBD_POPULATION_60plus,population,all,252806235.23239124,persons,Sum of the three derived age groups

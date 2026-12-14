@@ -1,0 +1,19 @@
+id,parameter,age_group,value,unit,derivation
+GBD_POPULATION_60_69,population,60-69,157741132.0045445,persons,Sum dementia Number/Rate*100000; 60-64 years;65-69 years; China/Both/2023/Prevalence/All Population
+GBD_DEMENTIA_NUMBER_60_69,dementia_number,60-69,3017574.9439919586,persons,Sum dementia Number; 60-64 years;65-69 years; China/Both/2023/Prevalence/All Population
+GBD_DEMENTIA_PREVALENCE_60_69,dementia_prevalence,60-69,0.019129918149091405,proportion,DementiaNumber/commonpopulation; 60-64 years;65-69 years; China/Both/2023/Prevalence/All Population
+GBD_STROKE_NUMBER_60_69,stroke_number,60-69,6644454.55077433,persons,Sum stroke Number; 60-64 years;65-69 years; China/Both/2023/Prevalence/All Population
+GBD_STROKE_PREVALENCE_60_69,stroke_prevalence,60-69,0.042122523569711065,proportion,StrokeNumber/commonpopulation; 60-64 years;65-69 years; China/Both/2023/Prevalence/All Population
+GBD_POPULATION_70_79,population,70-79,97842611.82384458,persons,Sum dementia Number/Rate*100000; 70-74 years;75-79 years; China/Both/2023/Prevalence/All Population
+GBD_DEMENTIA_NUMBER_70_79,dementia_number,70-79,6462985.096797394,persons,Sum dementia Number; 70-74 years;75-79 years; China/Both/2023/Prevalence/All Population
+GBD_DEMENTIA_PREVALENCE_70_79,dementia_prevalence,70-79,0.06605491182546644,proportion,DementiaNumber/commonpopulation; 70-74 years;75-79 years; China/Both/2023/Prevalence/All Population
+GBD_STROKE_NUMBER_70_79,stroke_number,70-79,7237415.853452974,persons,Sum stroke Number; 70-74 years;75-79 years; China/Both/2023/Prevalence/All Population
+GBD_STROKE_PREVALENCE_70_79,stroke_prevalence,70-79,0.0739699780958749,proportion,StrokeNumber/commonpopulation; 70-74 years;75-79 years; China/Both/2023/Prevalence/All Population
+GBD_POPULATION_80plus,population,80+,40706693.57419791,persons,Sum dementia Number/Rate*100000; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2023/Prevalence/All Population
+GBD_DEMENTIA_NUMBER_80plus,dementia_number,80+,9341908.606910061,persons,Sum dementia Number; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2023/Prevalence/All Population
+GBD_DEMENTIA_PREVALENCE_80plus,dementia_prevalence,80+,0.22949318125978832,proportion,DementiaNumber/commonpopulation; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2023/Prevalence/All Population
+GBD_STROKE_NUMBER_80plus,stroke_number,80+,3967603.528475786,persons,Sum stroke Number; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2023/Prevalence/All Population
+GBD_STROKE_PREVALENCE_80plus,stroke_prevalence,80+,0.0974680864522651,proportion,StrokeNumber/commonpopulation; 80-84 years;85-89 years;90-94 years;95+ years; China/Both/2023/Prevalence/All Population
+GBD_POPULATION_60plus,population,all,296290437.402587,persons,Sum three GBD2023 age groups
+GBD_DEMENTIA_NUMBER_60plus,dementia_number,all,18822468.647699416,persons,Sum three GBD2023 age groups
+GBD_STROKE_NUMBER_60plus,stroke_number,all,17849473.93270309,persons,Sum three GBD2023 age groups

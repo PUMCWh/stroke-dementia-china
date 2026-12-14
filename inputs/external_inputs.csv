@@ -1,0 +1,51 @@
+id,value,ci_low,ci_high,dist,par1,par2,description,source
+J01,4.34,4.05,4.65,,,,"People with dementia, age 60–69 (millions)","Jia et al., 2020"
+J02,149.72,,,,,,"Population, age 60–69 (millions)","Jia et al., 2020"
+J03,5.9,5.57,6.24,,,,"People with dementia, age 70–79 (millions)","Jia et al., 2020"
+J04,70.19,,,,,,"Population, age 70–79 (millions)","Jia et al., 2020"
+J05,3.87,3.61,4.14,,,,"People with dementia, age 80–89 (millions)","Jia et al., 2020"
+J06,26.51,,,,,,"Population, age 80–89 (millions)","Jia et al., 2020"
+J07,0.98,0.86,1.1,,,,"People with dementia, age 90 or older (millions)","Jia et al., 2020"
+J08,3.07,,,,,,"Population, age 90 or older (millions)","Jia et al., 2020"
+J09,15.07,14.53,15.62,,,,"People with dementia, age 60 or older (millions)","Jia et al., 2020"
+J10,249.49,,,,,,"Population, age 60 or older (millions)","Jia et al., 2020"
+J21,2.899,2.705,3.106,,,,"Dementia prevalence, age 60–69 (%)","Jia et al., 2020"
+J22,8.406,7.936,8.89,,,,"Dementia prevalence, age 70–79 (%)","Jia et al., 2020"
+J23,16.396,15.112,17.715,,,,"Dementia prevalence, age ≥80 (%)","Jia et al., 2020"
+J24,29.58,,,,,,"Population, age 80 or older (millions), sum of J06 and J08","Derived from Jia et al., 2020"
+J31,1.55,1.38,1.73,,,,"Education <1 year versus >6 years, adjusted odds ratio","Jia et al., 2020"
+J32,1.17,1.06,1.29,,,,"Education 1–6 years versus >6 years, adjusted odds ratio","Jia et al., 2020"
+J33,7967,,,,,,"Survey participants, education <1 year","Jia et al., 2020"
+J34,15177,,,,,,"Survey participants, education 1–6 years","Jia et al., 2020"
+J35,22867,,,,,,"Survey participants, education >6 years","Jia et al., 2020"
+J36,711,,,,,,"Participants with dementia, education <1 year","Jia et al., 2020"
+J37,928,,,,,,"Participants with dementia, education 1–6 years","Jia et al., 2020"
+J38,1127,,,,,,"Participants with dementia, education >6 years","Jia et al., 2020"
+J41,8.924,,,,,,"Crude dementia prevalence, education <1 year (%)","Jia et al., 2020"
+J42,6.115,,,,,,"Crude dementia prevalence, education 1–6 years (%)","Jia et al., 2020"
+J43,4.928,,,,,,"Crude dementia prevalence, education >6 years (%)","Jia et al., 2020"
+J44,1.811,,,,,,"Education <1 year versus >6 years, crude prevalence ratio","Jia et al., 2020"
+J45,1.241,,,,,,"Education 1–6 years versus >6 years, crude prevalence ratio","Jia et al., 2020"
+J51,5.44,4.95,5.97,,,,Adjusted dementia odds ratio associated with cerebrovascular disease,"Jia et al., 2020, Table 3"
+J52,20.275,,,,,,"Dementia prevalence with cerebrovascular disease (%), derived from case counts","Derived from Jia et al., 2020, Table 2"
+J53,4.264,,,,,,"Dementia prevalence without cerebrovascular disease (%), derived from case counts","Derived from Jia et al., 2020, Table 2"
+J54,4.754,,,,,,Crude dementia prevalence ratio with versus without cerebrovascular disease,"Derived from Jia et al., 2020, Table 2"
+T01,4.8,4.7,4.9,,,,"Clinically verified stroke prevalence, age 60–69 (%)","Tu et al., 2023"
+T02,7.1,7.0,7.3,,,,"Clinically verified stroke prevalence, age 70–79 (%)","Tu et al., 2023"
+T03,6.0,5.8,6.3,,,,"Clinically verified stroke prevalence, age ≥80 (%)","Tu et al., 2023"
+T04,61.0,,,,,,Proportion of positive stroke screens clinically verified (%),"Tu et al., 2023"
+C01,8.97,,,,,,"Self-reported stroke prevalence, age 60–69 (%)","CHARLS, 2018"
+C02,12.86,,,,,,"Self-reported stroke prevalence, age 70–79 (%)","CHARLS, 2018"
+C03,12.42,,,,,,"Self-reported stroke prevalence, age ≥80 (%)","CHARLS, 2018"
+P01,0.55,,,beta,22.6,18.5,"Positive predictive value of self-reported stroke, primary prior",Assumption
+P02,0.552,,,beta,8,6.5,"Positive predictive value of self-reported stroke, wider prior",Assumption
+P03,0.851,,,beta,40,7,"Sensitivity of self-reported stroke, primary prior, age 60–79",Assumption
+P04,0.7,,,beta,28,12,"Sensitivity of self-reported stroke, primary prior, age ≥80",Assumption
+P05,,,,,,,"National-survey anchored positive predictive value scenario, defined by P08a–P09",Assumption
+P06,1.0,,,,,,"Relative dementia risk in those misreporting stroke, primary assumption",Assumption
+H01,7.1,6.5,7.6,,,,Dementia prevalence in CHARLS-HCAP using a published classification algorithm (%),"Chen et al., 2023"
+P07,1.5,,,,,,"Relative dementia risk in those misreporting stroke, higher-risk assumption",Assumption
+P08a,0.85,,,,,,"Sensitivity constant for national anchoring, age 60–69",Assumption
+P08b,0.85,,,,,,"Sensitivity constant for national anchoring, age 70–79",Assumption
+P08c,0.70,,,,,,"Sensitivity constant for national anchoring, age ≥80",Assumption
+P09,0.07,,,,,,Standard deviation of the nationally anchored positive predictive value prior,Assumption
