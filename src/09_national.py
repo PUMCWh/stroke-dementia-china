@@ -105,6 +105,7 @@ def physical_rows(branch, setting, z, year):
             ("excess_persons", excess),
             ("fraction_of_age_dementia", excess / dem),
             ("total_age_dementia_persons", dem),
+            ("stroke_share_of_dementia", cases / dem),
         ]:
             a = np.asarray(array, float).copy()
             a[~q] = np.nan

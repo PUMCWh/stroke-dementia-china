@@ -1,10 +1,10 @@
 # Dementia among stroke survivors in China
 
-Analysis code for *Dementia among stroke survivors in China: national estimates for 2025 and projections to 2050*. Citation details will be added following publication.
+Analysis code for *Dementia among stroke survivors in China: Estimates for 2025 and projections to 2050*. Citation details will be added following publication.
 
 ## Data access and layout
 
-Obtain the CHARLS survey and 2018 HCAP modules from [China Health and Retirement Longitudinal Study](https://charls.pku.edu.cn/en/). Obtain the specified harmonized CHARLS and LASI releases from the [Gateway to Global Aging Data](https://g2aging.org/harmonized-data/overview) and the LASI-DAD files from the [HCAP data access portal](https://hcap.g2aging.org/harmonized-hcap-data/get-data). The analysis requires the release versions named below. Survey data are distributed by their providers under their respective access terms and are absent from this repository.
+Obtain the CHARLS survey and 2018 HCAP modules from [China Health and Retirement Longitudinal Study](https://charls.pku.edu.cn/en/). Obtain the specified harmonized CHARLS and LASI releases from the [Gateway to Global Aging Data](https://g2aging.org/harmonized-data/overview) and the LASI-DAD files from the [HCAP data access portal](https://hcap.g2aging.org/harmonized-hcap-data/get-data). LASI-DAD can also be requested through the [AD Workbench](https://www.alzheimersdata.org/lasi-dad). The analysis requires the release versions named below. Survey data are distributed by their providers under their respective access terms and are absent from this repository.
 
 For the independent survey analysis, request access to the Chinese Longitudinal Healthy Longevity Survey (CLHLS) from the [Peking University Open Research Data Platform](https://doi.org/10.18170/DVN/WBO7LK). Download `CLHLS_2018_cross_sectional_dataset_15874.rar` from the 1998–2018 release and extract the SAV member named below.
 
@@ -41,6 +41,8 @@ clhls/
   clhls_2018_cross_sectional_dataset_15874.sav
 ```
 
+CHARLS counties, the first-stage sampling units, are identified by the first six digits of communityID, as described in the CHARLS 2011 baseline user guide.
+
 `inputs/` contains aggregate dementia, stroke and calibration inputs from Jia et al. (2020), Tu et al. (2023), CHARLS and the stroke classification sensitivity assumptions. The lower self-report sensitivity scenario uses age-specific validation estimates from Yamagishi et al. (2009). `external_benchmarks.csv` gives the published estimates from Kuźma et al. (2018) and Craig et al. (2022). The national forecast inputs include both-sex population counts from [China Population Census Yearbook 2020, Table 3-1](https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0301.xls) and both-sex five-year age counts from [World Population Prospects 2024](https://population.un.org/wpp/), China, location 156, estimates and medium variant. The projection population series uses the 2020 census as the base. The Global Burden of Disease sensitivity analysis uses the China aggregate inputs for 2018 and 2023 from the [GBD Results tool](https://vizhub.healthdata.org/gbd-results/). The IQCODE crosswalk, education crosswalk and score ranges describe the harmonized measurements.
 
 ## Run the analysis
@@ -50,7 +52,7 @@ clhls/
 3. Copy `config.example.toml` to `config.toml` and set the four data directories. Relative paths resolve from the repository directory. Set `workers` to the number of concurrent workers the computer can support.
 4. Run `python run_all.py`.
 
-The pipeline reads the designated survey data in place and writes full-precision CSV results to `outputs/tables/`. Intermediates under `outputs/cache/` can contain participant-derived values and must be kept under the survey providers' data access terms. The pipeline records module runtimes in `outputs/module_timings.csv`. The full run includes 500 joint resamples, separate household and community resampling for the secondary analyses, and 5,000 simulations per national scenario. Allow about 20–40 minutes on a recent computer with eight available workers. Available memory and processor speed affect runtime.
+The pipeline reads the designated survey data in place and writes full-precision CSV results to `outputs/tables/`. Intermediates under `outputs/cache/` can contain participant-derived values and must be kept under the survey providers' data access terms. The pipeline records module runtimes in `outputs/module_timings.csv`. The full run includes 500 joint resamples, separate household and county resampling for the secondary analyses, and 5,000 simulations per national scenario. Allow about one hour on a recent computer with six to eight available workers. Available memory and processor speed affect runtime.
 
 ## Dementia classification definitions
 
@@ -82,22 +84,24 @@ The pipeline reads the designated survey data in place and writes full-precision
 
 ## From modules to reported results
 
-| Modules | Principal result files in `outputs/tables/` | Manuscript use |
+| Modules | Principal result files in `outputs/tables/` | Use in the paper (Table S and Figure S refer to the supporting information) |
 |---|---|---|
-| `01_data.py`–`05_point_estimates.py` | `calibration_targets_achieved.csv`, `calibration_age_education_probabilities.csv` | Participant flow, harmonized measurement and calibration. eFigure 1 and eTables 1 and 4. |
-| `06_joint_bootstrap.py`–`08_model_sensitivity.py` | `bootstrap_PR_PD.csv`, `bias_analysis_summary.csv`, `vascular_pr_2018.csv`, `age_spline_pr_2018.csv`, `crude_pr_2018.csv` | Standardized prevalence ratios and differences. Figure 1, eFigure 3 and eTables 7 and 12. |
-| `09_national.py` | `national_estimates_all.csv`, `national_inputs.csv`, `gbd_scenario_2018.csv`, `gbd_scenario_2023.csv`, `lower_sensitivity_bias.csv` | Table 2, Figures 2 and 3, eFigures 4 and 8, and eTables 5, 10–12, and 20. |
-| `10_performance.py` | `classifier_coefficients_all_submodels.csv`, `classifier_coefficients_full_models.csv`, `LASI_vs_CHARLS_characteristics.csv`, `model_performance_LASI.csv`, `model_performance_own_pattern_LASI.csv`, `calibration_curves.csv` | Classification model coefficients (data file), eTables 2, 3, and 6, and eFigure 2. |
-| `11_subgroups.py` | `subgroup_PR_PD.csv`, `subgroup_contrasts.csv` | Figure 3, eFigure 5 and eTable 13. |
-| `12_prepare_longitudinal.py`–`16_incident_vascular.py` | `incident_stroke_prevalence.csv`, `lasi_calibration_by_stroke.csv`, `iqcode_age_benchmark.csv`, `informant_report_analyses.csv`, `classifier_prediction_decomposition.csv`, `long_group_time_event_estimates.csv`, `long_mixed_model_estimates.csv`, `long_imputed_cognition_pooled_estimates.csv`, `vascular_adjusted_incident.csv` | eFigures 6 and 8, and eTables 8 and 14–16. |
-| `17_predictive_validity.py` | `predictive_validity_wave6_regression.csv`, `predictive_validity_wave6_auc.csv`, `predictive_validity_wave6_counts.csv`, `predictive_validity_segmented_and_firth_regression.csv`, `predictive_validity_segmented_auc.csv`, `predictive_validity_segmented_and_firth_counts.csv` | Predictive validity and follow-up outcomes in eTable 17A–D. |
-| `18_reported_summaries.py` | `participant_characteristics.csv`, `participant_flow.csv`, `benchmark_external_prevalence.csv`, `benchmark_relative_comparison.csv` | Table 1, eFigures 1 and 8, and eTables 9 and 21. |
-| `19_classification_bias.py` | `classification_bias_grid.csv`, `classification_bias_thresholds.csv`, `lasi_relative_calibration.csv` | Differential misclassification of dementia by stroke status. eTable 18 and eFigure 7. |
-| `20_independent_survey.py` | `independent_survey_prevalence.csv`, `independent_survey_sample.csv` | Replication in an independent national survey. eTable 19. |
-| `21_motor_items.py` | `motor_items_sensitivity.csv` | Informant definitions without IQCODE items potentially affected by motor function. eTable 12 and eFigure 4. |
-| `22_lasi_cross_validation.py` | `lasi_cross_validation.csv`, `lasi_cross_validation_coverage.csv` | Household-grouped cross-validation of the classification in LASI-DAD. eTables 16 and 18. |
-| `23_paired_definitions.py` | `paired_definition_comparison.csv` | Dementia definitions compared in the same draws. eTable 12. |
-| `24_event_time_support.py` | `event_time_support.csv` | Stroke participants contributing to each event time. eTable 15. |
+| `01_data.py`–`05_point_estimates.py` | `calibration_targets_achieved.csv`, `calibration_age_education_probabilities.csv` | Participant flow, harmonized measurement and calibration. Figure S1 and Tables S1 and S4. |
+| `06_joint_bootstrap.py`–`08_model_sensitivity.py` | `bootstrap_PR_PD.csv`, `bias_analysis_summary.csv`, `vascular_pr_2018.csv`, `age_spline_pr_2018.csv`, `crude_pr_2018.csv` | Standardized prevalence ratios and differences. Figure 2 and Tables S9 and S11. |
+| `09_national.py` | `national_estimates_all.csv`, `national_inputs.csv`, `gbd_scenario_2018.csv`, `gbd_scenario_2023.csv`, `lower_sensitivity_bias.csv` | Table 2, Figures 1 and 3, Figures S3 and S6, and Tables S5, S7, S8, S11, and S20. |
+| `10_performance.py` | `classifier_coefficients_all_submodels.csv`, `classifier_coefficients_full_models.csv`, `LASI_vs_CHARLS_characteristics.csv`, `model_performance_LASI.csv`, `model_performance_own_pattern_LASI.csv`, `calibration_curves.csv` | Classification model coefficients (data file), Tables S2, S3, and S6, and Figure S2. |
+| `11_subgroups.py` | `subgroup_PR_PD.csv`, `subgroup_contrasts.csv` | Figure 3 and Table S12. |
+| `12_prepare_longitudinal.py`–`16_incident_vascular.py` | `incident_stroke_prevalence.csv`, `lasi_calibration_by_stroke.csv`, `iqcode_age_benchmark.csv`, `informant_report_analyses.csv`, `classifier_prediction_decomposition.csv`, `long_group_time_event_estimates.csv`, `long_mixed_model_estimates.csv`, `long_imputed_cognition_pooled_estimates.csv`, `vascular_adjusted_incident.csv` | Figures S5 and S6, and Tables S13, S18, S19, and S22. |
+| `17_predictive_validity.py` | `predictive_validity_wave6_regression.csv`, `predictive_validity_wave6_auc.csv`, `predictive_validity_wave6_counts.csv`, `predictive_validity_segmented_and_firth_regression.csv`, `predictive_validity_segmented_auc.csv`, `predictive_validity_segmented_and_firth_counts.csv` | Predictive validity and follow-up outcomes in Table S16. |
+| `18_reported_summaries.py` | `participant_characteristics.csv`, `participant_flow.csv`, `benchmark_external_prevalence.csv`, `benchmark_relative_comparison.csv` | Table 1, Figures S1 and S6, and Tables S21 and S23. |
+| `19_classification_bias.py` | `classification_bias_grid.csv`, `classification_bias_thresholds.csv`, `lasi_relative_calibration.csv` | Differential misclassification of dementia by stroke status. Table S15 and Figure S4. |
+| `20_independent_survey.py` | `independent_survey_prevalence.csv`, `independent_survey_sample.csv` | Cognitive impairment by stroke status in an independent national survey. Table S17. |
+| `21_motor_items.py` | `motor_items_sensitivity.csv` | Informant definitions without IQCODE items potentially affected by motor function. Table S11 and Figure S3. |
+| `22_lasi_cross_validation.py` | `lasi_cross_validation.csv`, `lasi_cross_validation_coverage.csv` | Household-grouped cross-validation of the classification in LASI-DAD. Tables S13 and S15. |
+| `23_paired_definitions.py` | `paired_definition_comparison.csv` | Dementia definitions compared in the same draws. Table S11. |
+| `24_event_time_support.py` | `event_time_support.csv` | Stroke participants contributing to each event time. Table S19. |
+| `25_test_completion.py` | `test_completion.csv` | Completed cognitive tests and expected dementia cases by stroke status and age. Table S10. |
+| `26_informant_only_validation.py` | `informant_only_validation.csv` | Household-grouped cross-validation in LASI-DAD using informant measures only. Table S14. |
 
 ## License
 

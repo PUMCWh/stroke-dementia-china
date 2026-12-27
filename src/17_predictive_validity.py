@@ -1,5 +1,5 @@
 """Evaluate associations of predicted dementia with diagnosis, survival and cognition.
-Reads fixed CHARLS probabilities, community resamples and the follow-up records.
+Reads fixed CHARLS probabilities, county resamples and the follow-up records.
 Writes predictive validity regression, discrimination and sample-count tables.
 """
 

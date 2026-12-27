@@ -106,7 +106,7 @@ def cs_run(
                 "N_persons": d.ID.nunique(),
                 "control": control,
                 "unbalanced_RC_route": r.used_rc_on_unbalanced_panel or bool(weight),
-                "CI": "community clustered IF / multiplier500 when requested",
+                "CI": "county clustered IF / multiplier500 when requested",
             }
         )
     return rows

@@ -29,19 +29,30 @@ def initialize_folds(training, prediction, clinical_mask, household_codes, house
     FOLD_INPUTS = training, prediction, clinical_mask, household_codes, household_count
 
 
-def predict_repetition(seed):
-    training, prediction, clinical, household, household_count = FOLD_INPUTS
+def household_folds(seed, clinical, household, household_count):
+    """Assign every clinical member of a household to the same fold."""
     order = np.random.default_rng(seed).permutation(household_count)
     by_household = np.empty(household_count, int)
     by_household[order] = np.arange(household_count) % FOLDS
     fold = np.full(len(clinical), -1)
     fold[clinical] = by_household[household]
-    result = np.full((int(clinical.sum()), len(VARIANTS)), np.nan)
+    return fold
+
+
+def predict_repetition(seed):
+    training, prediction, clinical, household, household_count = FOLD_INPUTS
+    fold = household_folds(seed, clinical, household, household_count)
+    return predict_folds(training, prediction, clinical, fold, VARIANTS)
+
+
+def predict_folds(training, prediction, clinical, fold, variants):
+    """Fit on each training partition and return predictions for the held-out rows."""
+    result = np.full((int(clinical.sum()), len(variants)), np.nan)
     for f in range(FOLDS):
         weights = (clinical & (fold != f)).astype(float)
         predictions = lasi_probabilities(training, prediction, weights)
         held_out = fold[clinical] == f
-        for column, variant in enumerate(VARIANTS):
+        for column, variant in enumerate(variants):
             result[held_out, column] = predictions[variant][fold == f]
     return result
 
@@ -102,7 +113,7 @@ def within_sample_results():
     return {(r["variant"], r["definition"], r["stroke"]): r for r in records}
 
 
-def calibration_rows(variant, sample, p, weights, groups, reference):
+def calibration_rows(variant, sample, p, weights, groups, reference, by_completeness=True):
     y = sample.y.to_numpy(float)
     full = np.ones(len(sample), bool)
     observed_inputs = sample[[v for v in FEATURES[variant] if v in SELF]].notna()
@@ -117,7 +128,9 @@ def calibration_rows(variant, sample, p, weights, groups, reference):
         for stroke in (1, 0):
             status = "stroke" if stroke else "no_stroke"
             group = sample[definition].eq(stroke).to_numpy()
-            scopes = {"any": full, **completeness} if definition == "stroke_self" else {"any": full}
+            scopes = {"any": full}
+            if by_completeness and definition == "stroke_self":
+                scopes.update(completeness)
             for level, item_scope in scopes.items():
                 n, obs, exp, oe = calibration_totals(y, p, weights, group & item_scope)
                 row = {

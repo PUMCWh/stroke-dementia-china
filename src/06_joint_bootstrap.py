@@ -1,4 +1,4 @@
-"""Resample LASI households and CHARLS communities and repeat the prevalence analysis.
+"""Resample LASI households and CHARLS counties and repeat the prevalence analysis.
 Reads the classifier design, scored data, cohort masks and external targets.
 Writes resampling indices, draw-level results, V1 predictors and interval summaries.
 """

@@ -72,6 +72,15 @@ SEEDS = {
 }
 
 
+def county_id(community_id):
+    """Return the six-digit CHARLS county code, preserving missing identifiers."""
+    codes = community_id.astype("string")
+    codes = codes.mask(codes.eq(""))
+    if not codes.dropna().str.fullmatch(r"[0-9]{7}").all():
+        raise ValueError("Nonempty community IDs must contain seven digits")
+    return codes.str[:6]
+
+
 def external():
     return pd.read_csv(INPUTS / "external_inputs.csv", encoding="utf-8-sig").set_index("id")
 

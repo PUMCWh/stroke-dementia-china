@@ -111,8 +111,7 @@ def charls_raw():
     )
     d["urban"] = 1 - d.h4rural.where(d.h4rural.isin([0, 1]))
     d["w"] = d.INDV_weight_ad2.where(d.INDV_weight_ad2.gt(0))
-    d["psu"] = d.communityID.astype("string")
-    d["cluster"] = d.psu
+    d["cluster"] = county_id(d.communityID)
     d["stroke_denial"] = d.da010_w2_2_8_.eq(99)
     iq = d[[f"dd{i:03d}_w4" for i in range(12, 38)]].where(lambda z: z.isin([1, 2, 3, 4, 5]))
     bl = d[[f"dd{i:03d}_w4" for i in [39, 40, 41]]].where(lambda z: z.isin([1, 2, 3, 4]))

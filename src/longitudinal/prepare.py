@@ -73,7 +73,7 @@ def main():
                 "bmi": h.get(f"r{w}mbmi", pd.Series(np.nan, index=h.index)),
                 "smoke": h[f"r{w}smoken"],
                 "baseline_weight": h.r1wtrespb,
-                "cluster": h.communityID.astype(str),
+                "cluster": county_id(h.communityID),
             }
         )
         for v in ["ser7", "draw", "imrc", "dlrc", "orient"]:
